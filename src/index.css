@@ -1,0 +1,283 @@
+@import "tailwindcss";
+/* react-multi-date-picker styles - imported via component if needed */
+
+:root {
+  /* Primary Theme Colors - Slate Blue */
+  --color-primary-active: #2563eb;
+  --color-primary-bg: #eff6ff;
+  --color-primary-text: #1d4ed8;
+
+  /* Light blue sidebar */
+  --bs-base-color: #2563eb;
+  --bs-menu-bg: #eff6ff;
+}
+
+/* Custom hover class for navigation items */
+.nav-item-hover-bg:hover {
+  background-color: color-mix(
+    in sRGB,
+    var(--bs-base-color) 8%,
+    var(--bs-menu-bg)
+  );
+}
+
+/* Hide scrollbar utility */
+.scrollbar-hide {
+  -ms-overflow-style: none; /* IE and Edge */
+  scrollbar-width: none; /* Firefox */
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none; /* Chrome, Safari and Opera */
+}
+
+/* Custom Date Range Picker Styles */
+.custom-date-picker .rmdp-wrapper {
+  border-radius: 8px;
+  box-shadow:
+    0 10px 15px -3px rgba(0, 0, 0, 0.1),
+    0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  border: 1px solid #e5e7eb;
+  margin-top: 0.5rem;
+  background-color: #ffffff;
+}
+
+
+.custom-date-input {
+  width: 100%;
+  padding: 0.625rem 0.75rem;
+  font-size: 1rem;
+  line-height: 1.375rem;
+  border: 1px solid #d1d5db;
+  border-radius: 0.5rem;
+  background-color: #ffffff;
+  color: #111827;
+  transition: all 0.2s ease-in-out;
+  outline: none;
+  cursor: pointer;
+  min-height: 40px;
+  height: 40px;
+  box-sizing: border-box;
+}
+
+.custom-date-input.custom-date-input--with-icon {
+  padding-left: 2.5rem;
+}
+
+/* Inline chip / Dashboard header: one surface with parent border only */
+.custom-date-picker.custom-date-picker--embed-anchor {
+  display: inline-block;
+  width: auto;
+  vertical-align: middle;
+}
+
+.custom-date-picker.custom-date-picker--embed-anchor > div {
+  border: none;
+  background: transparent;
+  box-shadow: none;
+}
+
+.custom-date-input.custom-date-input--embed {
+  /* width: auto; */
+  /* min-width: 7.25rem; */
+  border: none !important;
+  border-radius: 0;
+  background-color: transparent !important;
+  box-shadow: none !important;
+  height: auto;
+  min-height: 1.375rem;
+  line-height: 1.375rem;
+  padding: 0;
+  font-weight: 600;
+  font-size: 1rem;
+  color: #111827;
+}
+
+.custom-date-input.custom-date-input--embed:hover:not(:disabled):not(:focus) {
+  border: none;
+  box-shadow: none;
+}
+
+.custom-date-input.custom-date-input--embed:focus {
+  border: none;
+  box-shadow: none;
+  outline: none;
+}
+
+.custom-date-input.custom-date-input--embed:disabled {
+  background-color: transparent;
+}
+
+/* Empty state - placeholder styling */
+.custom-date-input::placeholder {
+  color: #9ca3af;
+  font-weight: 400;
+}
+
+/* Focused/Active state */
+.custom-date-input:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+  outline: none;
+}
+
+/* Hover state */
+.custom-date-input:hover:not(:disabled):not(:focus) {
+  border-color: #9ca3af;
+}
+
+/* Disabled state */
+.custom-date-input:disabled {
+  background-color: #f3f4f6;
+  color: #9ca3af;
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+/* Selected state - when dates are chosen */
+.custom-date-input:not(:placeholder-shown) {
+  color: #111827;
+  font-weight: 500;
+}
+
+.custom-date-picker .rmdp-calendar {
+  padding: 1rem;
+}
+
+/* Calendar header styling */
+.custom-date-picker .rmdp-header {
+  margin-bottom: 1rem;
+}
+
+.custom-date-picker .rmdp-header-values {
+  font-weight: 600;
+  color: #111827;
+  font-size: 0.9375rem;
+}
+
+.custom-date-picker .rmdp-arrow {
+  border-color: #6b7280;
+  width: 0.5rem;
+  height: 0.5rem;
+  transition: all 0.2s ease-in-out;
+}
+
+.custom-date-picker .rmdp-arrow-container {
+  padding: 0.5rem;
+  border-radius: 0.375rem;
+  transition: background-color 0.2s ease-in-out;
+}
+
+.custom-date-picker .rmdp-arrow-container:hover {
+  background-color: #eff6ff;
+}
+
+.custom-date-picker .rmdp-arrow-container:hover .rmdp-arrow {
+  border-color: #2563eb;
+}
+
+/* Weekday headers */
+.custom-date-picker .rmdp-week-day {
+  color: #6b7280;
+  font-weight: 500;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  padding: 0.5rem 0;
+}
+
+/* Day cells */
+.custom-date-picker .rmdp-day {
+  border-radius: 0.375rem;
+  transition: all 0.15s ease-in-out;
+  font-weight: 400;
+}
+
+.custom-date-picker .rmdp-day.rmdp-disabled {
+  color: #d1d5db;
+  cursor: not-allowed;
+}
+
+.custom-date-picker .rmdp-day.rmdp-day-hidden {
+  visibility: hidden;
+}
+
+/* Continuous range highlight - all dates in range */
+.custom-date-picker .rmdp-day.rmdp-range {
+  background-color: #2563eb !important;
+  color: white !important;
+  box-shadow: none !important;
+}
+
+/* Start date - rounded left edge */
+.custom-date-picker .rmdp-day.rmdp-range.start {
+  border-top-left-radius: 50% !important;
+  border-bottom-left-radius: 50% !important;
+  border-top-right-radius: 0 !important;
+  border-bottom-right-radius: 0 !important;
+}
+
+/* End date - rounded right edge */
+.custom-date-picker .rmdp-day.rmdp-range.end {
+  border-top-right-radius: 50% !important;
+  border-bottom-right-radius: 50% !important;
+  border-top-left-radius: 0 !important;
+  border-bottom-left-radius: 0 !important;
+}
+
+/* Middle dates in range - no rounded corners, full width highlight */
+.custom-date-picker .rmdp-day.rmdp-range:not(.start):not(.end) {
+  border-radius: 0 !important;
+}
+
+/* Single date selected (start and end are same) */
+.custom-date-picker .rmdp-day.rmdp-range.start.end {
+  border-radius: 50% !important;
+}
+
+/* Ensure range dates connect visually */
+.custom-date-picker .rmdp-day.rmdp-range.start:not(.end) {
+  margin-right: 0;
+}
+
+.custom-date-picker .rmdp-day.rmdp-range.end:not(.start) {
+  margin-left: 0;
+}
+
+.custom-date-picker .rmdp-day.rmdp-range:not(.start):not(.end) {
+  margin-left: 0;
+  margin-right: 0;
+}
+
+/* Selected dates */
+.custom-date-picker .rmdp-day.rmdp-selected:not(.highlight) {
+  background-color: #2563eb !important;
+  color: white !important;
+  box-shadow: none !important;
+}
+
+/* Today indicator */
+.custom-date-picker .rmdp-day.rmdp-today {
+  background-color: transparent;
+  border: 1px solid #2563eb;
+}
+
+.custom-date-picker .rmdp-day.rmdp-today.rmdp-range {
+  border: none;
+}
+
+/* Hover states */
+.custom-date-picker .rmdp-day:not(.rmdp-disabled):not(.rmdp-day-hidden):hover {
+  background-color: #dbeafe !important;
+  color: #1e40af !important;
+}
+
+.custom-date-picker .rmdp-day.rmdp-range:hover {
+  background-color: #2563eb !important;
+  color: white !important;
+}
+
+/* Range hover preview */
+.custom-date-picker .rmdp-day.rmdp-range-hover {
+  background-color: #dbeafe !important;
+  color: #1e40af !important;
+}
